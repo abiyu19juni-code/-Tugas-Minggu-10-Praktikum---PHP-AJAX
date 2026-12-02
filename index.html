@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TP Modul 10 - PHP dan AJAX</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 480px; margin: 60px auto; padding: 0 16px; }
+    input { padding: 8px; width: 70%; }
+    button { padding: 8px 16px; cursor: pointer; }
+    #response { margin-top: 16px; padding: 12px; border-radius: 4px; }
+    .sukses { background: #e6f4ea; color: #1e6b34; }
+    .error { background: #fdecea; color: #a12622; }
+  </style>
+</head>
+<body>
+  <h2>Form AJAX</h2>
+  <label for="nama">Nama:</label><br>
+  <input type="text" id="nama" placeholder="Masukkan nama">
+  <button id="kirim">Kirim</button>
+  <div id="response"></div>
+
+  <script>
+    document.getElementById('kirim').addEventListener('click', function () {
+      const output = document.getElementById('response');
+      const data = new FormData();
+      data.append('nama', document.getElementById('nama').value);
+
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', 'server.php', true);
+      xhr.onload = function () {
+        output.textContent = xhr.responseText;
+        output.className = xhr.status === 200 ? 'sukses' : 'error';
+      };
+      xhr.onerror = function () {
+        output.textContent = 'Gagal terhubung ke server.';
+        output.className = 'error';
+      };
+      xhr.send(data);
+    });
+  </script>
+</body>
+</html>
